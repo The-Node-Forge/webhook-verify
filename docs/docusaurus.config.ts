@@ -29,7 +29,8 @@ const config: Config = {
       {
         docs: {
           sidebarPath: require.resolve('./sidebars.ts'),
-          editUrl: 'https://github.com/The-Node-Forge/webhook-verify/tree/main/docs/',
+          editUrl:
+            'https://github.com/The-Node-Forge/webhook-verify/tree/main/docs/',
         },
         blog: false,
         theme: {

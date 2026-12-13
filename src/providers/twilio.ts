@@ -27,15 +27,15 @@ const signedContent = (url: string, params: Params): string =>
       return acc + values.map((v) => key + v).join('');
     }, url);
 
-// twilio may sign the url with or without the port, so try both
+// twilio may sign the url with or without the port, so try both. string-based because
+// URL drops default ports
 const urlVariants = (url: string): string[] => {
-  const parsed = new URL(url);
-  if (parsed.port) {
-    parsed.port = '';
-    return [url, parsed.toString()];
-  }
-  const defaultPort = parsed.protocol === 'https:' ? '443' : '80';
-  return [url, url.replace(parsed.host, `${parsed.hostname}:${defaultPort}`)];
+  const match = /^([a-z][a-z0-9+.-]*:\/\/)([^/?#]*)(.*)$/i.exec(url);
+  if (!match) return [url];
+  const [, scheme = '', host = '', rest = ''] = match;
+  if (/:\d+$/.test(host)) return [url, scheme + host.replace(/:\d+$/, '') + rest];
+  const port = scheme.toLowerCase().startsWith('https') ? '443' : '80';
+  return [url, `${scheme}${host}:${port}${rest}`];
 };
 
 const isJsonRequest = (url: string) => new URL(url).searchParams.has('bodySHA256');
