@@ -14,7 +14,7 @@ import {
   type ProviderArg,
 } from './shared.js';
 
-interface Context {
+export interface Context {
   req: IncomingMessage;
   href: string;
   status: number;
@@ -71,3 +71,5 @@ export const koaWebhook = (provider: ProviderArg, options: KoaWebhookOptions) =>
     await next();
   };
 };
+
+export type { MiddlewareOptions, ProviderArg } from './shared.js';

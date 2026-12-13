@@ -14,14 +14,14 @@ import {
   type ProviderArg,
 } from './shared.js';
 
-type Request = IncomingMessage & {
+export type Request = IncomingMessage & {
   body?: unknown;
   rawBody?: unknown;
   originalUrl?: string;
   protocol?: string;
   webhook?: { provider: string; rawBody: Buffer };
 };
-type Next = (err?: unknown) => void;
+export type Next = (err?: unknown) => void;
 
 export interface ExpressWebhookOptions extends MiddlewareOptions {
   /** Request url for Twilio and Square. Defaults to protocol + host + original url. */
@@ -90,3 +90,5 @@ export const expressWebhook = (
     }
   };
 };
+
+export type { MiddlewareOptions, ProviderArg } from './shared.js';

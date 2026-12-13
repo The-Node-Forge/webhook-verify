@@ -8,7 +8,7 @@ import {
   type ProviderArg,
 } from './shared.js';
 
-interface FastifyRequest {
+export interface FastifyRequest {
   headers: Record<string, string | string[] | undefined>;
   protocol: string;
   hostname: string;
@@ -16,12 +16,12 @@ interface FastifyRequest {
   rawBody?: Buffer;
   webhook?: { provider: string; rawBody: Buffer };
 }
-interface FastifyReply {
+export interface FastifyReply {
   code(status: number): FastifyReply;
   send(payload: unknown): FastifyReply;
 }
 type ParserDone = (err: Error | null, body?: unknown) => void;
-interface FastifyInstance {
+export interface FastifyInstance {
   removeContentTypeParser(type: string | string[]): void;
   addContentTypeParser(
     type: string,
@@ -99,3 +99,5 @@ export const fastifyWebhook = (
   (plugin as unknown as Record<symbol, boolean>)[Symbol.for('skip-override')] = true;
   return plugin;
 };
+
+export type { MiddlewareOptions, ProviderArg } from './shared.js';

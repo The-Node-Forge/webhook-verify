@@ -6,13 +6,15 @@ sidebar_position: 2
 
 ### Prerequisites
 
-- Node.js version X.X.X
-- npm or yarn
+- Node.js 22 or later
 
-### Installation Steps
+### Install
 
 ```sh
-npm install package-name
+npm install @the-node-forge/webhook-verify
 ```
 
-For more details, see [USAGE.md](USAGE.md).
+There are no runtime dependencies. The Express, Fastify and Koa middleware use
+whichever version of the framework you already have.
+
+For examples, see [Usage](USAGE.md).

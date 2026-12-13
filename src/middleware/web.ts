@@ -67,3 +67,5 @@ export const withWebhook =
     }
     return handler(verified, request);
   };
+
+export type { MiddlewareOptions, ProviderArg } from './shared.js';
