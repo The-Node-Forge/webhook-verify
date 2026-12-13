@@ -6,8 +6,10 @@ import type { ProviderName } from '../verify.js';
 
 export const DEFAULT_LIMIT = 1024 * 1024;
 
-export interface MiddlewareOptions
-  extends Omit<VerifyOptions, 'payload' | 'headers' | 'url'> {
+export interface MiddlewareOptions extends Omit<
+  VerifyOptions,
+  'payload' | 'headers' | 'url'
+> {
   /** Max body size in bytes when the middleware reads the body itself. Defaults to 1 MB. */
   limit?: number;
 }
