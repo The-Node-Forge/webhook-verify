@@ -1,282 +1,240 @@
 <div align="center">
-   
-# NPM-Template
- [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-[Documentation](https://the-node-forge.github.io/npm-template/)
+# webhook-verify
 
- </div>
+[![npm](https://img.shields.io/npm/v/@the-node-forge/webhook-verify.svg)](https://www.npmjs.com/package/@the-node-forge/webhook-verify)
+[![CI](https://github.com/The-Node-Forge/webhook-verify/actions/workflows/ci.yaml/badge.svg)](https://github.com/The-Node-Forge/webhook-verify/actions/workflows/ci.yaml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-Welcome to The-Node-Forge **npm-template**! This repository serves as a **template**
-for The Node Forge members to quickly scaffold a new **TypeScript-based NPM package**
-with built-in **linting, testing, documentation, and CI/CD**.
+[Documentation](https://the-node-forge.github.io/webhook-verify/)
 
----
+</div>
 
-# ✨ Getting Started
+Verify webhook signatures from 17 providers with one API, without installing each
+provider's SDK. Constant-time comparison, replay protection, secret rotation, and
+middleware for Express, Fastify, Koa and Web `Request` (Next.js, Hono, Bun, Deno).
 
-To use this template, follow these steps:
+- **Zero dependencies**, ESM and CommonJS, full TypeScript types
+- Tested against each provider's **published examples** and **official SDKs**
+  (Stripe, Standard Webhooks, Twilio, Discord, Paddle, Slack)
+- Clear error codes instead of a bare `false`
 
-1. **Create a new repo from this template** (GitHub → "Use this template").
-2. **Update `package.json`**:
-   - `"name"` → your package name, e.g. `@the-node-forge/my-package`.
-   - `"description"`, `"keywords"`, `"author"` and `"repository"`.
-3. **Update the package checks** in `tests/package/`:
-   - `exports.json` → the function names your package exports.
-   - `isolated.ts` → import from your package name, the way a consumer would.
-4. **Install dependencies and build**:
-   ```sh
-   npm install
-   npm run test:package
-   ```
+## Supported providers
 
-### 📦 Package layout
+| Provider                                  | Name                                           | Secret                      | Replay window |
+| ----------------------------------------- | ---------------------------------------------- | --------------------------- | ------------- |
+| Stripe                                    | `stripe`                                       | `whsec_...` endpoint secret | 5 min         |
+| GitHub                                    | `github`                                       | webhook secret              | n/a           |
+| Slack                                     | `slack`                                        | signing secret              | 5 min         |
+| Shopify                                   | `shopify`                                      | app client secret           | n/a           |
+| Twilio                                    | `twilio`                                       | auth token                  | n/a           |
+| Discord interactions                      | `discord`                                      | application public key      | off           |
+| Linear                                    | `linear`                                       | signing secret              | 1 min         |
+| Paddle Billing                            | `paddle`                                       | `pdl_ntfset_...` secret     | 5 s           |
+| Square                                    | `square`                                       | signature key               | n/a           |
+| Twitch EventSub                           | `twitch`                                       | subscription secret         | 10 min        |
+| Zoom                                      | `zoom`                                         | secret token                | 5 min         |
+| Typeform                                  | `typeform`                                     | webhook secret              | n/a           |
+| GitLab                                    | `gitlab`                                       | secret or signing token     | 5 min         |
+| Standard Webhooks / Svix / Clerk / Resend | `standard-webhooks`, `svix`, `clerk`, `resend` | `whsec_...` secret          | 5 min         |
 
-- Node **22+**, `"type": "module"`.
-- Builds both **ESM** (`dist/esm`) and **CommonJS** (`dist/cjs`) with an `exports`
-  map, so `import` and `require` both work and get the right types.
-- Use `.js` extensions in relative imports inside `src/` (`./greet.js`); TypeScript
-  checks this.
-- Add subpath exports (e.g. `./middleware/express`) to the `exports` map in
-  `package.json` with the same `import` / `require` shape.
+Any other Standard Webhooks sender works with
+`createStandardWebhooksProvider('name')`, and any HMAC scheme with
+`createHmacProvider`.
 
----
+## Installation
 
-## 📜 Available Scripts
+```sh
+npm install @the-node-forge/webhook-verify
+```
 
-The `package.json` includes several useful scripts:
+Requires Node.js 22 or later.
 
-| Script                  | Description                                  |
-| ----------------------- | -------------------------------------------- |
-| `npm run test`          | Runs Jest tests.                             |
-| `npm run test:watch`    | Runs Jest in watch mode.                     |
-| `npm run test:coverage` | Runs Jest with coverage report.              |
-| `npm run format`        | Formats the code using Prettier.             |
-| `npm run format:check`  | Checks if code follows Prettier formatting.  |
-| `npm run lint`          | Runs ESLint to check for issues.             |
-| `npm run lint:fix`      | Automatically fixes lint issues.             |
-| `npm run typecheck`     | Type-checks `src/` without emitting.         |
-| `npm run build`         | Builds ESM and CJS output into `dist/`.      |
-| `npm run test:package`  | Builds, packs and test-installs the tarball. |
-| `npm run docs:build`    | Builds documentation using Docusaurus.       |
-| `npm run docs:start`    | Runs Docusaurus locally for preview.         |
-| `npm run docs:clean`    | Cleans and rebuilds documentation.           |
-| `npm run docs:deploy`   | Deploys docs to GitHub Pages.                |
-
----
-
-# 📘 Documentation with Docusaurus
-
-This repository uses **Docusaurus** to generate project documentation. Documentation
-lives in the `docs/docs/` folder.
-
-## ✏️ Customizing Documentation
-
-## 1️⃣ Enable github pages for your repo
-
-- Start by going to this repo in github vselect settings > pages > (build and
-  development) > deploy from branch > gh-pages > /(root)
-
-## 2️⃣ Where to Edit Documentation
-
-#### 📂 **`docs/docusaurus.config.ts`**
-
-- remove any instance of /npm-template/ and add your /repo-name/
-- Edit baseUrl to match repo name /repo-name/.
-- Edit meta data to matcg your package details, comments left to help
-
-#### 📂 **`docs/docs/`**
-
-- Houses main documentation files.
-
-#### 📂 **`docs/docs/api/`**
-
-- **Autogenerated API documentation** from JSDoc comments. Generated at build time
-  and not committed.
-
-#### 📂 **`docs/docs/`**
-
-- 6 Guides written in Markdown, all need to be filled out.
-- API_REFERENCE, CHANGELOG, CODE_OF_CONDUCT, INSTALLATION, USAGE, intro.md (use
-  readme.md info)
-
-#### 📂 **`docs/static/PROJECTMARKDOWN.md`**
-
-- Add your project readme here, this is your documentation landing page
-
-#### 📂 **`docs/src/components/HomepageFeatures/index.tsx`**
-
-- Edit Documentation Splashpage.
-
----
-
-# 🛠️ Auto-Generating API Documentation
-
-This repository uses **JSDoc** to document code and generate API references
-automatically.
-
-## 🔍 How Auto Documentation Works
-
-- 📂 **`docs/docs/api/`** → Contains autogenerated documentation.
-- **JSDoc comments** inside TypeScript files provide function and class
-  documentation.
-- **Docusaurus and TypeDoc** process these comments into readable documentation.
-
-#### ✅ Example JSDoc Comment
+## Usage
 
 ```ts
-/**
- * Generates a unique package identifier based on package name and version.
- *
- * @param {string} packageName - The name of the NPM package.
- * @param {string} version - The package version (must follow SemVer: MAJOR.MINOR.PATCH).
- * @returns {string} A unique identifier in the format "packageName@version".
- * @throws {Error} Throws an error if the version is not in SemVer format.
- *
- * @example
- * const packageId = generatePackageIdentifier("my-awesome-package", "1.2.3");
- * console.log(packageId); // "my-awesome-package@1.2.3"
- */
+import {
+  verifyWebhook,
+  WebhookVerificationError,
+} from '@the-node-forge/webhook-verify';
 
-export function generatePackageIdentifier(
-  packageName: string,
-  version: string,
-): string {
-  const semverRegex = /^\d+\.\d+\.\d+$/;
-
-  if (!semverRegex.test(version)) {
-    throw new Error(
-      'Invalid version format. Must follow Semantic Versioning: MAJOR.MINOR.PATCH',
-    );
+try {
+  verifyWebhook('stripe', {
+    payload: rawBody, // string or Buffer, exactly as received
+    headers: req.headers, // plain object or a Headers instance
+    secret: process.env.STRIPE_WEBHOOK_SECRET!,
+  });
+} catch (err) {
+  if (err instanceof WebhookVerificationError) {
+    console.warn(err.code); // 'invalid_signature', 'timestamp_out_of_range', ...
   }
-
-  return `${packageName}@${version}`;
 }
 ```
 
-#### 🔄 Generating API Documentation
+`isValidWebhook()` takes the same arguments and returns `true` or `false`.
 
-To generate API documentation based on JSDoc comments, run:
+> **Use the raw body.** Signatures are computed over the exact bytes the provider
+> sent. Re-serialized JSON (`JSON.stringify(req.body)`) usually won't match, so
+> passing a parsed object fails with `invalid_payload`. The middleware below handles
+> this for you.
 
-```sh
-npm run docs:build
+### Options
+
+| Option      | Description                                                                                  |
+| ----------- | -------------------------------------------------------------------------------------------- |
+| `payload`   | Raw body as a `string`, `Buffer` or `Uint8Array`.                                            |
+| `headers`   | Request headers. Names are matched case-insensitively.                                       |
+| `secret`    | Signing secret, or an array of secrets during rotation; any match passes.                    |
+| `tolerance` | Max age of the signed timestamp in seconds, or `false` to skip. Defaults per provider above. |
+| `url`       | Full request URL. Required by Twilio and Square.                                             |
+| `params`    | Twilio form params. Parsed from a form-encoded payload when omitted.                         |
+| `now`       | Current time in unix seconds, for tests.                                                     |
+
+### Error codes
+
+| Code                     | Meaning                                                       |
+| ------------------------ | ------------------------------------------------------------- |
+| `missing_header`         | A required signature, timestamp or id header is missing.      |
+| `malformed_header`       | A header is present but can't be parsed.                      |
+| `invalid_signature`      | The signature doesn't match the body and secret.              |
+| `timestamp_out_of_range` | The signed timestamp is outside the tolerance (replay check). |
+| `invalid_payload`        | The body isn't raw (e.g. it was already parsed as JSON).      |
+| `payload_too_large`      | The body exceeded the middleware `limit`.                     |
+| `missing_secret`         | No secret was given, or a Discord key isn't valid hex.        |
+| `missing_url`            | Twilio or Square needs `url`.                                 |
+| `unknown_provider`       | The provider name isn't recognised.                           |
+
+The signature is always checked before the timestamp, so an attacker without the
+secret only ever sees `invalid_signature`.
+
+## Middleware
+
+All middleware reads the raw body for you (limit 1 MB, configurable with `limit`),
+responds `400 { "error": "<code>" }` on failure (`413` when too large), and accepts
+an `onError` callback to customise that.
+
+### Express
+
+```ts
+import { expressWebhook } from '@the-node-forge/webhook-verify/express';
+
+app.post(
+  '/webhooks/stripe',
+  expressWebhook('stripe', { secret: process.env.STRIPE_WEBHOOK_SECRET! }),
+  (req, res) => {
+    const event = req.body; // parsed JSON
+    res.sendStatus(200);
+  },
+);
 ```
 
-This will create or update documentation inside `docs/docs/api/`.
+Mount it before `express.json()`, or after `express.raw()`. It also picks up a
+`req.rawBody` captured by `express.json({ verify })`.
 
-To preview the changes, run:
+### Fastify
 
-```sh
-npm run docs:start
+```ts
+import { fastifyWebhook } from '@the-node-forge/webhook-verify/fastify';
+
+app.register(async (scope) => {
+  await scope.register(
+    fastifyWebhook('github', { secret: process.env.GITHUB_WEBHOOK_SECRET! }),
+  );
+  scope.post('/webhooks/github', async (request) => {
+    const event = request.body; // still parsed
+    return { ok: true };
+  });
+});
 ```
 
-## 3️⃣ Building & Running Documentation
+The plugin only changes body parsing inside the scope it's registered in.
 
-After you edit or majke any documentation changes you want to clean, and rebuild your
-docs
+### Koa
 
-To generate and preview documentation:
+```ts
+import { koaWebhook } from '@the-node-forge/webhook-verify/koa';
 
-```sh
-npm run docs:clean   # rm -rf docs/build and runs build
-npm run docs:start   # Run the docs locally
+router.post('/webhooks/slack', koaWebhook('slack', { secret }), (ctx) => {
+  const body = ctx.request.body;
+  ctx.status = 200;
+});
 ```
 
-- Open **`http://localhost:3000/`** to view the site.
+Works with or without `koa-bodyparser` (it uses `ctx.request.rawBody`).
 
-#### To deploy to GitHub Pages:
+### Next.js, Hono, Bun, Deno (Web `Request`)
 
-Your Docusaurus docs will build to github pages on push to main. Make sure all docs
-are filled out for a properly scaffolded documention gh-page
+```ts
+import { withWebhook } from '@the-node-forge/webhook-verify/web';
 
----
-
-## 🛠️ Code Quality & Formatting
-
-This template includes **ESLint** and **Prettier** to enforce code quality.
-
-### 🛠️ ESLint Configuration
-
-- Enforces best practices and TypeScript rules.
-- Ignores everything in `/docs/` (Docusaurus files).
-- Auto-fixes issues using:
-  ```sh
-  npm run lint:fix
-  ```
-
-### 🔧 Prettier Configuration
-
-- Formats the code automatically.
-- Enforces consistent spacing, semicolons, and line breaks.
-
-To apply formatting:
-
-```sh
-npm run format
+// app/api/webhooks/clerk/route.ts
+export const POST = withWebhook(
+  'clerk',
+  { secret: process.env.CLERK_WEBHOOK_SECRET! },
+  async ({ json }) => {
+    const event = json<{ type: string }>();
+    return Response.json({ received: event.type });
+  },
+);
 ```
 
----
+Or call `verifyRequest(provider, request, options)` yourself; it returns
+`{ rawBody, text, json() }` and throws on failure.
 
-## ⚖️ Continuous Integration (CI)
+### URLs behind a proxy
 
-### 🔄 What CI Does (`.github/workflows/ci.yaml`)
+Twilio and Square sign the public URL. The middleware builds it from the request;
+behind a proxy or load balancer pass
+`url: (req) => 'https://example.com' + req.originalUrl`.
 
-Runs on every pull request and on pushes to `main`, on Node 22 and 24. CI only
-**checks**; it never commits to your branch. Run `npm run format` and
-`npm run lint:fix` locally before pushing.
+## Testing your handlers
 
-| Step                   | Purpose                                               |
-| ---------------------- | ----------------------------------------------------- |
-| ✅ **Format / Lint**   | `prettier --check` and `eslint`.                      |
-| ✅ **Typecheck**       | `tsc --noEmit`.                                       |
-| ✅ **Check for Tests** | Fails if there are no test files.                     |
-| ✅ **Run Jest Tests**  | Unit tests with coverage (uploaded as an artifact).   |
-| ✅ **Audit**           | Fails on high-severity advisories in runtime deps.    |
-| ✅ **Verify Tarball**  | Packs the package and test-installs it as a consumer. |
-| ✅ **Docs Build**      | Makes sure the Docusaurus site still builds.          |
+`signWebhook` produces the headers a provider would send, so you can test without
+real traffic:
 
-CodeQL (`codeql.yaml`) scans the code on pull requests, on `main`, and weekly.
+```ts
+import { signWebhook } from '@the-node-forge/webhook-verify';
 
----
+const payload = JSON.stringify({ type: 'invoice.paid' });
+const headers = signWebhook('stripe', { payload, secret: 'whsec_test' });
+await fetch('http://localhost:3000/webhooks/stripe', {
+  method: 'POST',
+  body: payload,
+  headers,
+});
+```
 
-## 🚀 Publishing (`.github/workflows/publish.yaml`)
+Discord uses Ed25519 key pairs, so it can only be verified, not signed.
 
-Publishing uses **npm trusted publishing** (OIDC) with provenance, so no npm token is
-stored in the repo.
+## Custom providers
 
-**One-time setup:** the first version has to be published by hand
-(`npm publish --access public`). Then on npmjs.com open the package → Settings →
-Trusted Publisher → GitHub Actions, and enter organization `The-Node-Forge`, your
-repository name, and workflow `publish.yaml`.
+```ts
+import { createHmacProvider, verifyWebhook } from '@the-node-forge/webhook-verify';
 
-**Each release:**
+const acme = createHmacProvider({
+  name: 'acme',
+  signatureHeader: 'x-acme-signature',
+  prefix: 'sha256=',
+  encoding: 'hex',
+  timestamp: { header: 'x-acme-timestamp', tolerance: 300 },
+  content: ({ body, timestamp }) => [`${timestamp}.`, body],
+});
 
-1. Bump `version` in `package.json` and add a `### vX.Y.Z - YYYY-MM-DD` entry to
-   `docs/docs/CHANGELOG.md`; merge to `main`.
-2. Tag and push:
-   ```sh
-   git tag v1.2.0 && git push origin v1.2.0
-   ```
+verifyWebhook(acme, { payload, headers, secret });
+```
 
-The workflow checks the tag matches `package.json` and is on `main`, runs the tests,
-publishes to npm, and creates a GitHub release from the changelog entry. Tags with a
-prerelease suffix (`v1.2.0-beta.1`) publish under the `next` dist-tag.
+## Provider notes
 
----
+- **GitLab** accepts both the plain `X-Gitlab-Token` and the newer signing token
+  (Standard Webhooks headers).
+- **Svix** senders may use `svix-*` instead of `webhook-*` headers; both are read.
+- **Twilio** JSON requests (`?bodySHA256=` in the URL) are supported, and the URL is
+  tried with and without the port, matching Twilio's own SDK.
+- **Linear** reads `Linear-Timestamp`, falling back to `webhookTimestamp` in the
+  body.
+- **Paddle**'s 5 second default follows Paddle's docs; raise `tolerance` if your
+  clock drifts.
 
-## 🌟 Final Checklist for New Repos
+## License
 
-✔ **Update `package.json`** and `tests/package/`  
-✔ **Modify documentation** in `docs/`  
-✔ **Enable GitHub Pages** (deploy from the `gh-pages` branch)  
-✔ **Set up npm trusted publishing** after the first publish  
-✔ **Run tests before committing** (`npm run test`)  
-✔ **Ensure CI passes before merging**
-
----
-
-## 💡 Need Help?
-
-If you run into any issues, reach out to **The Node Forge team** on GitHub!
-
-Happy coding! 🚀
+MIT
