@@ -1,1 +1,8 @@
-["greet"]
+[
+  "verifyWebhook",
+  "isValidWebhook",
+  "signWebhook",
+  "createHmacProvider",
+  "createStandardWebhooksProvider",
+  "WebhookVerificationError"
+]

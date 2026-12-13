@@ -116,7 +116,7 @@ describe('middleware edge cases', () => {
   it('rethrows unexpected errors in fastify', async () => {
     const app = Fastify();
     app.register(async (scope) => {
-      await scope.register(fastifyWebhook(exploding, { secret }) as never);
+      await scope.register(fastifyWebhook(exploding, { secret }));
       scope.post('/h', async () => 'ok');
     });
     const base = await app.listen({ port: 0, host: '127.0.0.1' });
