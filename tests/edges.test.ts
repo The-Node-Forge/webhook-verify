@@ -167,6 +167,34 @@ describe('provider edge cases', () => {
     ).toBe(true);
   });
 
+  it('handles ipv6 hosts when trying ports', () => {
+    const headers = signWebhook('twilio', {
+      payload: 'a=1',
+      secret,
+      url: 'https://[::1]:443/h',
+    });
+    expect(
+      isValidWebhook('twilio', {
+        payload: 'a=1',
+        secret,
+        headers,
+        url: 'https://[::1]/h',
+      }),
+    ).toBe(true);
+  });
+
+  it('stays fast on hostile urls', () => {
+    const url = `a://${'"'.repeat(100_000)}\n`;
+    const start = performance.now();
+    isValidWebhook('twilio', {
+      payload: '',
+      secret,
+      url,
+      headers: { 'x-twilio-signature': 'x' },
+    });
+    expect(performance.now() - start).toBeLessThan(500);
+  });
+
   it('signs json twilio requests over the url only', () => {
     const url = 'https://x.io/h?bodySHA256=abc';
     expect(signWebhook('twilio', { payload: 'ignored', secret, url })).toEqual(

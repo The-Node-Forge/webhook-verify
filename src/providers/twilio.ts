@@ -30,12 +30,20 @@ const signedContent = (url: string, params: Params): string =>
 // twilio may sign the url with or without the port, so try both. string-based because
 // URL drops default ports
 const urlVariants = (url: string): string[] => {
-  const match = /^([a-z][a-z0-9+.-]*:\/\/)([^/?#]*)(.*)$/i.exec(url);
-  if (!match) return [url];
-  const [, scheme = '', host = '', rest = ''] = match;
-  if (/:\d+$/.test(host)) return [url, scheme + host.replace(/:\d+$/, '') + rest];
-  const port = scheme.toLowerCase().startsWith('https') ? '443' : '80';
-  return [url, `${scheme}${host}:${port}${rest}`];
+  const schemeEnd = url.indexOf('://');
+  if (schemeEnd === -1) return [url];
+  const hostStart = schemeEnd + 3;
+  const pathStart = url.slice(hostStart).search(/[/?#]/);
+  const hostEnd = pathStart === -1 ? url.length : hostStart + pathStart;
+  const scheme = url.slice(0, hostStart);
+  const host = url.slice(hostStart, hostEnd);
+  const rest = url.slice(hostEnd);
+  const colon = host.lastIndexOf(':');
+  const port = colon === -1 ? '' : host.slice(colon + 1);
+  if (port !== '' && /^\d+$/.test(port))
+    return [url, scheme + host.slice(0, colon) + rest];
+  const defaultPort = scheme.toLowerCase().startsWith('https') ? '443' : '80';
+  return [url, `${scheme}${host}:${defaultPort}${rest}`];
 };
 
 const isJsonRequest = (url: string) => new URL(url).searchParams.has('bodySHA256');
