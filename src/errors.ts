@@ -4,6 +4,7 @@ export type VerificationErrorCode =
   | 'invalid_signature'
   | 'timestamp_out_of_range'
   | 'invalid_payload'
+  | 'payload_too_large'
   | 'missing_secret'
   | 'missing_url'
   | 'unknown_provider';

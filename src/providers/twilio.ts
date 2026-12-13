@@ -47,6 +47,8 @@ export const twilio: Provider = {
     if (signature === undefined)
       ctx.fail('missing_header', 'missing x-twilio-signature header');
     if (!options.url) ctx.fail('missing_url', 'the request url is required');
+    if (!URL.canParse(options.url))
+      ctx.fail('missing_url', 'the request url is not valid');
     const json = isJsonRequest(options.url);
     const params = json ? {} : (options.params ?? formParams(ctx.body));
 
