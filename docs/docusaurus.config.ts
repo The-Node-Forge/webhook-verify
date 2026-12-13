@@ -3,16 +3,16 @@ import type { Config } from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 
 const config: Config = {
-  title: 'The Node Forge', // Edit
-  tagline: 'Lightweight NPM Packages Made Easy', // Edit
+  title: 'webhook-verify',
+  tagline: 'Verify webhook signatures from any provider',
   favicon: 'img/favicon.ico',
 
   url: 'https://the-node-forge.github.io',
-  baseUrl: '/npm-template/',
+  baseUrl: '/webhook-verify/',
   trailingSlash: false,
 
   organizationName: 'The-Node-Forge',
-  projectName: 'npm-template', // Edit
+  projectName: 'webhook-verify', // Edit
   deploymentBranch: 'gh-pages',
 
   onBrokenLinks: 'throw',
@@ -29,7 +29,7 @@ const config: Config = {
       {
         docs: {
           sidebarPath: require.resolve('./sidebars.ts'),
-          editUrl: 'https://github.com/The-Node-Forge/npm-template/tree/main/docs/',
+          editUrl: 'https://github.com/The-Node-Forge/webhook-verify/tree/main/docs/',
         },
         blog: false,
         theme: {
@@ -42,7 +42,7 @@ const config: Config = {
   themeConfig: {
     image: 'img/theNodeForge.png', // Edit
     navbar: {
-      title: 'The Node Forge', // Your Package Name
+      title: 'webhook-verify',
       logo: {
         alt: 'The Node Forge Logo', // edit
         src: 'img/theNodeForge.png', // Your Logo
@@ -62,7 +62,7 @@ const config: Config = {
           label: 'API',
         },
         {
-          href: 'https://github.com/The-Node-Forge/npm-template',
+          href: 'https://github.com/The-Node-Forge/webhook-verify',
           label: 'GitHub',
           position: 'right',
         },
@@ -85,7 +85,7 @@ const config: Config = {
           items: [
             {
               label: 'GitHub',
-              href: 'https://github.com/The-Node-Forge/npm-template',
+              href: 'https://github.com/The-Node-Forge/webhook-verify',
             },
           ],
         },

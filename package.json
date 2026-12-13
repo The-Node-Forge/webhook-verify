@@ -1,7 +1,7 @@
 {
-  "name": "@the-node-forge/my-npm-package",
-  "version": "1.0.0",
-  "description": "A fully-configured TypeScript NPM package template with built-in CI/CD, automated tests, ESLint, Prettier, and Docusaurus documentation. Get started quickly with best practices for package development",
+  "name": "@the-node-forge/webhook-verify",
+  "version": "0.1.0",
+  "description": "Verify webhook signatures from Stripe, GitHub, Slack, Shopify, Twilio, Discord, Svix/Standard Webhooks and more, with Express, Fastify, Koa and Web Request middleware. Zero dependencies.",
   "type": "module",
   "exports": {
     ".": {
@@ -42,16 +42,40 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/The-Node-Forge/npm-template.git"
+    "url": "git+https://github.com/The-Node-Forge/webhook-verify.git"
   },
   "keywords": [
+    "webhook",
+    "webhooks",
+    "signature",
+    "verify",
+    "hmac",
+    "stripe",
+    "github",
+    "slack",
+    "shopify",
+    "twilio",
+    "discord",
+    "svix",
+    "standard-webhooks",
+    "clerk",
+    "resend",
+    "paddle",
+    "square",
+    "twitch",
+    "zoom",
+    "linear",
+    "typeform",
+    "gitlab",
     "express",
-    "typescript",
-    "npm-package"
+    "fastify",
+    "koa",
+    "nextjs",
+    "security"
   ],
   "author": {
-    "name": "your name",
-    "url": "https://github.com/your-name"
+    "name": "Lanny MacMillan",
+    "url": "https://github.com/Lanny-MacMillan"
   },
   "license": "MIT",
   "engines": {
@@ -65,20 +89,35 @@
     "@eslint/compat": "^1.2.5",
     "@eslint/eslintrc": "^3.2.0",
     "@eslint/js": "^9.19.0",
+    "@paddle/paddle-node-sdk": "^3.13.0",
+    "@slack/bolt": "^5.2.0",
+    "@types/express": "^5.0.6",
     "@types/jest": "^29.5.14",
+    "@types/koa": "^3.0.6",
     "@typescript-eslint/eslint-plugin": "^8.22.0",
     "@typescript-eslint/parser": "^8.22.0",
+    "discord-interactions": "^4.4.0",
     "eslint": "^9.19.0",
     "eslint-config-prettier": "^10.0.1",
     "eslint-import-resolver-typescript": "^3.7.0",
     "eslint-plugin-import": "^2.31.0",
     "eslint-plugin-prettier": "^5.2.3",
+    "express": "^5.3.0",
+    "fastify": "^5.12.9",
     "globals": "^15.14.0",
     "jest": "^29.7.0",
+    "koa": "^3.3.0",
     "prettier": "^3.4.2",
+    "standardwebhooks": "^1.4.2",
+    "stripe": "^23.3.0",
     "ts-jest": "^29.2.5",
+    "twilio": "^6.4.0",
     "typedoc": "^0.27.6",
     "typedoc-plugin-markdown": "^4.4.1",
     "typescript": "^5.7.3"
+  },
+  "homepage": "https://the-node-forge.github.io/webhook-verify/",
+  "bugs": {
+    "url": "https://github.com/The-Node-Forge/webhook-verify/issues"
   }
 }
